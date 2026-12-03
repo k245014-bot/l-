@@ -29,6 +29,8 @@ public:
 	void Update()override;
 	void Draw()override;
 
+	void Draw3DEffect();
+
 	void LoadEffect(std::string fileName,int index);
 	void LoadMovie(std::string fileName, int index);
 	void Loop(int index);

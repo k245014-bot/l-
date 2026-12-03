@@ -96,6 +96,10 @@ void EffectManager::Draw()
 	}
 }
 
+void EffectManager::Draw3DEffect()
+{
+}
+
 void EffectManager::LoadEffect(std::string fileName,int index)
 {
 	effect::EffectData _data;

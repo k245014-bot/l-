@@ -5,6 +5,7 @@
 #include "main/flagLottery.h"
 #include "Common/CameraEditor/CameraEditor.h"
 #include "Common/Input/inputManager.h"
+#include "Common/Effect/effectManager.h"
 
 PlayScene::PlayScene()
 {
@@ -13,11 +14,23 @@ PlayScene::PlayScene()
 
 	new MainControl;
 
+	effect = new EffectManager;
+
+	effect->SetDrawOrder(10);
+
 	flag = new FlagLottery;
 
 	cameraEditor = nullptr;
 	num = -1;
 	hImage = 0;
+
+	effect->LoadMovie("¯‚Ì—ƒƒXƒ“ƒXƒ“ŽÀ‹µ(‹K§‘Îô”Å)", SUNSUN);
+	effect->LoadMovie("test", TEST);
+	effect->LoadMovie("SBB", SBB);
+	effect->LoadEffect("data/effect/aura.efk", AURA);
+	//effect->CreateAfterEfect(VECTOR3(100, 200, 0), SUNSUN, false);
+
+	effect->Create3D(VECTOR3(0, 90, -6000), AURA, nullptr, 1.0f, 10.0f);
 }
 
 PlayScene::~PlayScene()
@@ -60,6 +73,8 @@ void PlayScene::Update()
 	{
 		SceneManager::Exit();
 	}
+
+	//effect->Loop(SUNSUN);
 }
 
 void PlayScene::Draw()

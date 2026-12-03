@@ -19,7 +19,7 @@ public:
 	void ImGuiDraw();
 private:
 	StateManager* state;
-	const std::string fileName = "mao/mao2.mv1";
+	const std::string fileName = "mao/mao2";
 
 	StateData stateData;
 	struct AnimationData

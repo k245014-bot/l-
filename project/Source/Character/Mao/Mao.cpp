@@ -15,8 +15,8 @@ Mao::Mao()
 	stateData.dance		= new MaoDanceState();
 	stateData.danceAtk	= new MaoDanceAtkState();
 	
-	LoadAnim(animData.dance, "mao/Motion/Dance.mv1");
-	LoadAnim(animData.attack, "mao/Motion/Attack.mv1");
+	LoadAnim(animData.dance, "mao/Motion/Dance");
+	LoadAnim(animData.attack, "mao/Motion/Attack");
 	//effect->Load("aura",1);
 
 	state->ChangeState(stateData.dance);

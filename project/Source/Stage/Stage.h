@@ -16,7 +16,7 @@ public:
 
 private:
 	Wall* wall;
-	int skyModel;
+	//int skyModel;
 	int wallModel;
 	VECTOR3 wallPosition;
 };

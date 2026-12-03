@@ -96,11 +96,22 @@ void EffectManager::Draw()
 	}
 }
 
-void EffectManager::Load(std::string fileName,int index)
+void EffectManager::LoadEffect(std::string fileName,int index)
+{
+	effect::EffectData _data;
+
+	//std::string a = "data/effect/" + fileName;
+	_data.resource = LoadEffekseerEffect(fileName.c_str());
+
+	effectData.emplace(index, _data);
+}
+
+void EffectManager::LoadMovie(std::string fileName, int index)
 {
 	effect::EffectData data;
 
-	data.resource = LoadGraph(fileName.c_str());
+	std::string a = "data/video/" + fileName + ".mp4";
+	data.resource = LoadGraph(a.c_str());
 
 	effectData.emplace(index, data);
 }

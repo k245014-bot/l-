@@ -15,6 +15,8 @@ public:
 	virtual void Draw()override;
 
 	const VECTOR3 GetPositon() { return data.position; }
+	void SetPosition(const VECTOR3& _pos);
+
 protected:
 	AnimationManager* animation;
 	EffectManager* effect;

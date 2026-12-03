@@ -39,3 +39,8 @@ void CharacterBase::SetAnimation(const int _motionId, const int& _animData, cons
 	motionSpeed = _motionSpeed;
 	isMotionLoop = _isMotionLoop;
 }
+
+void CharacterBase::SetPosition(const VECTOR3& _pos)
+{
+	data.position = _pos;
+}

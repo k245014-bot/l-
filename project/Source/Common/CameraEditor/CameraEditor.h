@@ -4,6 +4,8 @@
 
 class Camera;
 class InputManager;
+class Mao;
+
 class CameraEditor:public ObjectBase
 {
 public:
@@ -16,9 +18,21 @@ public:
 private:
 	Camera* camera;
 	InputManager* input;
-	void ImGuiDraw();
-	void CameraControl();
+	Mao* mao;
 
-	VECTOR3 copyPos;
-	VECTOR3 copyRot;
+	void ImGuiDraw();
+	//ÉJÉÅÉâÇÃëÄçÏ
+	void CameraControl();
+	struct data
+	{
+		VECTOR3 pos;
+		VECTOR3 rot;
+		data()
+		{
+			pos = VECTOR3(0, 0, 0);
+			rot = VECTOR3(0, 0, 0);
+		}
+	};
+	data cameraCopyData;
+	data maoCopyData;
 };

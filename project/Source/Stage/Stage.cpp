@@ -4,7 +4,7 @@
 Stage::Stage()
 {
 	wall = new Wall(VECTOR3(0, 0, 800.0f));
-	hModel = MV1LoadModel("data/model/stage/test_Map.mv1");
+	hModel = MV1LoadModel("data/model/stage/ground/ground.mv1");
 	data.scale = VECTOR3(60.0f, 60.0f, 60.0f);
 
 	//skyModel = MV1LoadModel("data/model/sky/Stage00_sky.mv1");

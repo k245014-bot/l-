@@ -10,16 +10,14 @@ public:
 	void Update()override;
 	void Draw()override;
 
-	void Play(const int& _index);
-	void LoopPlay(const int& _index);
-	void LoopPlay(const int& _index,const int& startTime, const int& endTime);
-	void Stop(const int& _index);
+	void Play();
+	void Stop();
 
-	bool IsPlay(const int& _index) { return GetMovieTotalFrameToGraph(videoData[_index].hImage) == TRUE; }
-	void Load(const int& _index, const std::string& _fileName);
-	void Delete(const int& _index);
-
-
+	bool IsPlay() { return GetMovieTotalFrameToGraph(data.hImage) == TRUE; }
+	void Load(const int& _fileID);
+	void Delete();
+	void Loop();
+	void Loop(const int& startTime, const int& endTime);
 
 private:
 
@@ -32,5 +30,5 @@ private:
 
 	std::map<int, Video_Data> videoData;
 
-
+	Video_Data data;
 };

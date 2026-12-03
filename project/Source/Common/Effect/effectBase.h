@@ -10,8 +10,11 @@ public:
 	virtual void Update()override {};
 	virtual void Draw()override {};
 
-	virtual void Stop();
-	virtual void LOOP();
+	virtual void Create(VECTOR3 pos,int handle,VECTOR3* chasePos,float speed,VECTOR3 scale) = 0;
+
+	virtual void Stop() {};
+	virtual void Loop() {};
+	virtual void Loop(int startTime, int endTime) {};
 	virtual void SetPosition(VECTOR3 in_pos);
 	virtual bool GetActive() { return effect.active; }
 
@@ -42,7 +45,7 @@ public:
 	~Effect2D();
 	void Update()override;
 
-	void Create(VECTOR2 in_pos, VECTOR2* in_chasePos, VECTOR2 in_scale, int in_handle, float in_speed);
+	void Create(VECTOR3 pos, int handle, VECTOR3* chasePos, float speed, VECTOR3 scale)override;
 
 private:
 
@@ -57,7 +60,7 @@ public:
 	~Effect3D();
 	void Update()override;
 
-	void Create(VECTOR3 in_pos, VECTOR3* in_chasePos, VECTOR3 in_scale, int in_handle, float in_speed);
+	void Create(VECTOR3 pos, int handle, VECTOR3* chasePos, float speed, VECTOR3 scale)override;
 
 private:
 
@@ -75,14 +78,16 @@ public:
 	void Update()override;
 	void Draw()override;
 
-	void Create(VECTOR3 in_pos, int in_handle, bool isLoop);
-	void Create(VECTOR3 in_pos, int in_handle, int startTime, int endTime);
+	void Create(VECTOR3 pos, int handle, VECTOR3* chasePos, float speed, VECTOR3 scale)override {};
+
+	void CreateMovie(VECTOR3 in_pos,int in_handle,bool isLoop);
 
 	void ReStart();
 	void Stop()override;
+	void Loop()override;
+	void Loop(int startTime, int endTime)override;
 
 private:
 
 	VideoManager* video;
-
 };

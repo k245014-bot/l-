@@ -1,4 +1,5 @@
 #include "effectManager.h"
+#include "effectBase.h"
 #include <EffekseerForDXLib.h>
 
 EffectManager::EffectManager()
@@ -6,7 +7,7 @@ EffectManager::EffectManager()
 	//ハンドルの初期化
 	for (auto itr : effectData)
 	{
-		itr.resource = -1;
+		itr.second.resource = -1;
 	}
 
 }
@@ -14,14 +15,51 @@ EffectManager::EffectManager()
 EffectManager::~EffectManager()
 {
 	//ハンドルの初期化
-	for (auto itr : effectData)
+	for (auto &itr : effectData)
 	{
-		DeleteEffekseerEffect(itr.resource);
+		DeleteEffekseerEffect(itr.second.resource);
 	}
 }
 
-void EffectManager::Create(VECTOR pos, int id, VECTOR* chasePos, float speed, float scale)
+void EffectManager::Create2D(VECTOR3 pos, int id, VECTOR3* chasePos, float speed, float scale)
 {
+	for (int i = 0; i < effect::EFFECT_MAX; i++)
+	{
+		if (effect[i] != nullptr)
+			continue;
+
+		effect[i] = new Effect2D();
+		effect[i]->Create(pos, effectData[id].resource, chasePos, speed, VGet(scale, scale, scale));
+		break;
+	}
+}
+
+void EffectManager::Create3D(VECTOR3 pos, int id, VECTOR3* chasePos, float speed, float scale)
+{
+
+	Effect3D* ef = new Effect3D();
+
+	ef->Create(pos, effectData[id].resource, chasePos, speed, VGet(scale, scale, scale));
+	effect.push_back(ef);
+
+
+	/*for (int i = 0; i < effect::EFFECT_MAX; i++)
+	{
+		if (effect[i] != nullptr)
+			continue;
+
+		effect[i] = new Effect3D();
+		effect[i]->Create(pos, effectData[id].resource, chasePos, speed, VGet(scale, scale, scale));
+		break;
+	}*/
+}
+
+void EffectManager::CreateAfterEfect(VECTOR3 pos, int id, bool loop)
+{
+	AfterEffect* fx = new AfterEffect();
+
+	fx->CreateMovie(pos, effectData[id].resource,loop);
+	effect.push_back(fx);
 }
 
 void EffectManager::Update()
@@ -51,4 +89,29 @@ void EffectManager::Draw()
 	Effekseer_Sync3DSetting();
 	//Effekseer描画
 	DrawEffekseer3D();
+
+	for (auto& e: effect)
+	{
+		e->Draw();
+	}
+}
+
+void EffectManager::Load(std::string fileName,int index)
+{
+	effect::EffectData data;
+
+	data.resource = LoadGraph(fileName.c_str());
+
+	effectData.emplace(index, data);
+}
+
+void EffectManager::Loop(int index)
+{
+
+	effect.at(index)->Loop();
+}
+
+void EffectManager::Loop(int index, int startTime, int endTime)
+{
+	effect.at(index)->Loop(startTime, endTime);
 }

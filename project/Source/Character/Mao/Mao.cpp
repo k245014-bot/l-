@@ -1,20 +1,23 @@
 #include "Mao.h"
 #include "../../../ImGui/imgui.h"
 #include "../State/StateManager.h"
+#include "../../Common/Effect/effectManager.h"
 
 Mao::Mao()
 {
 	LoadModel(fileName);
-	data.position = VECTOR3(0,90,-6000);
+	data.position = VECTOR3(0,35,-6000);
 	data.scale = VECTOR3(1.3f, 1.3f, 1.3f);
 
 	animation			= new AnimationManager(hModel);
+	effect				= new EffectManager();
 	state				= new StateManager;
 	stateData.dance		= new MaoDanceState();
 	stateData.danceAtk	= new MaoDanceAtkState();
 	
 	LoadAnim(animData.dance, "mao/Motion/Dance.mv1");
 	LoadAnim(animData.attack, "mao/Motion/Attack.mv1");
+	effect->Load("aura.efk",1);
 
 	state->ChangeState(stateData.dance);
 }
@@ -43,6 +46,8 @@ void Mao::ImGuiDraw()
 		state->ChangeState(stateData.dance);
 	if (ImGui::Button("AtkAnim"))
 		state->ChangeState(stateData.danceAtk);
+	if (ImGui::Button("Effect"))
+		effect->Create3D(data.position, 1, &data.position, 1, 1);
 	/*
 	if (ImGui::Button("enemySpwn"))
 		CreateEnemy(VZero, 1, 0);

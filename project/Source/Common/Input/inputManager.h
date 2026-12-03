@@ -15,6 +15,8 @@ public:
 	float sickRX;
 	float sickRY;
 
+	float wheel;			//マウスホイールの回転量
+
 	bool isAtk;				//プレイヤーが攻撃キーを押したとき
 	
 	bool isLeftClick;		//左クリック時
@@ -27,6 +29,8 @@ public:
 		stickLY = 0;
 		sickRX = 0;
 		sickRY = 0;
+
+		wheel = 0;
 
 		isAtk = false;
 		isLeftClick = false;

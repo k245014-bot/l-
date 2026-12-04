@@ -4,7 +4,26 @@
 #include "creditMedal.h"
 #include "time.h"
 
-extern "C" int GetSlotButtons();
+extern "C"
+{
+	int GetSlotButtons();
+
+    // AT管理
+    void ATStart();
+    int ATGameEnd();
+    void ATAddGame(int game);
+    int ATGetGame();
+    int ATBattleStep(int role);
+    int ATGetBattleResult();
+    //int ATGetState();
+
+    // 魔魂管理
+    int MakonLottery(int role);
+    int GetMakon();
+    void ResetMakon();
+
+
+}
 
 MainControl::MainControl()
 {
@@ -15,7 +34,14 @@ MainControl::MainControl()
 	count = 0;
 	state = Main_State::STAY;
 	betSkip = false;
+	battleMode = false;
 	waitTime = 0;
+
+	// 魔魂初期化
+	ResetMakon();
+
+	// AT開始
+	ATStart();
 
 	for (int i = 0; i < Input_ID::NUM; i++)
 	{
@@ -64,32 +90,27 @@ void MainControl::Update()
 		input[i].active = false;
 	}
 
-	if (input[Input_ID::BET].rock == false &&
-		(buttons & 1))
+	if (input[Input_ID::BET].rock == false &&(buttons & 1))
 	{
 		input[Input_ID::BET].active = true;
 	}
 
-	if (input[Input_ID::LEVER].rock == false &&
-		(buttons & 2))
+	if (input[Input_ID::LEVER].rock == false &&(buttons & 2))
 	{
 		input[Input_ID::LEVER].active = true;
 	}
 
-	if (input[Input_ID::LEFT].rock == false &&
-		(buttons & 4))
+	if (input[Input_ID::LEFT].rock == false &&(buttons & 4))
 	{
 		input[Input_ID::LEFT].active = true;
 	}
 
-	if (input[Input_ID::MIDDLE].rock == false &&
-		(buttons & 8))
+	if (input[Input_ID::MIDDLE].rock == false &&(buttons & 8))
 	{
 		input[Input_ID::MIDDLE].active = true;
 	}
 
-	if (input[Input_ID::RIGHT].rock == false &&
-		(buttons & 16))
+	if (input[Input_ID::RIGHT].rock == false &&(buttons & 16))
 	{
 		input[Input_ID::RIGHT].active = true;
 	}
@@ -130,19 +151,50 @@ void MainControl::Update()
 		SpeenUpdate();
 
 		break;
-
 	case Main_State::RESULT:
 		ResultUpdate();
 
 		break;
 	case Main_State::RESET:
 		ResetUpdate();
+		break;
+
+	case Main_State::AT_BATTLE:
+		BattleUpdate();
+		break;
+
+	case Main_State::AT_END:
+		EndUpdate();
+		break;
 	}
 }
 
 void MainControl::Draw()
 {
-	//DrawFormatString(800, 100, GetColor(255, 255, 255), "% d", flag->GetSymbol());
+	DrawFormatString(600, 130, GetColor(255, 255, 255), "AT 残りG数 : %d", ATGetGame());
+	DrawFormatString(600, 160,GetColor(255, 255, 255),"魔魂 : %d",GetMakon());
+	if (state == Main_State::AT_BATTLE)
+	{
+		DrawFormatString(600, 180,GetColor(255, 255, 0),"BATTLE");
+	}
+
+	int battleResult = ATGetBattleResult();
+
+	if (battleResult == 1)
+	{
+		DrawString(600, 190, "BATTLE WIN!!",
+			GetColor(0, 255, 0));
+	}
+	else if (battleResult == 0)
+	{
+		DrawString(600, 190, "BATTLE LOSE...",
+			GetColor(255, 0, 0));
+	}
+	// AT終了
+	if (state == Main_State::AT_END)
+	{
+		DrawFormatString(750, 300,GetColor(255, 0, 0),"AT END");
+	}
 }
 
 int MainControl::CorrectPressOrder(int order, int index)
@@ -201,7 +253,7 @@ void MainControl::StartUpdate()
 			flag->GetPrevHit(FlagLottery::REPLAYB) ||
 			flag->GetPrevHit(FlagLottery::REPLAYC) ||
 			flag->GetPrevHit(FlagLottery::REPLAYD);
-		if (!isReplay == false)
+		if (!isReplay)
 		{
 			medal->BetMedal(BET_MAX);
 		}
@@ -209,12 +261,21 @@ void MainControl::StartUpdate()
 
 		//前の乱数をリセット
 
-		//乱数抽選
-		//通常ステージの場合
-
+		// 小役抽選
 		if (!flag->GetHit())
 		{
 			flag->SetRand();
+
+			// 成立した小役IDを取得
+			int symbol = flag->GetSymbol();
+
+			// 魔魂抽選
+			int result = MakonLottery(symbol);
+
+			if (result == 1)
+			{
+				// 魔魂獲得
+			}
 		}
 
 		//回転数のカウントを増やす
@@ -268,6 +329,10 @@ void MainControl::ResultUpdate()
 
 void MainControl::ResetUpdate()
 {
+	// 成立役IDを保存
+	// SymbolResetより先に取得する
+	int symbol = flag->GetSymbol();
+
 	flag->SymbolReset();
 
 	for (int i = 0; i < Input_ID::NUM; i++)
@@ -275,9 +340,103 @@ void MainControl::ResetUpdate()
 		input[i].active = false;
 	}
 
-	state = Main_State::STAY;
+	if (battleMode)
+	{
+		int result = ATBattleStep(symbol);
+
+		if (result == 0)
+		{
+			// AT終了
+			battleMode = false;
+			state = AT_END;
+		}
+		else if (result == 1)
+		{
+			// 敗北・魔魂が残っているので次のバトル
+			state = AT_BATTLE;
+		}
+		else if (result == 2)
+		{
+			// 勝利したので即座にATへ復帰
+			battleMode = false;
+			state = STAY;
+
+			// BET入力を許可
+			input[BET].rock = false;
+		}
+
+		return;
+	}
+
+	// ASM側でATゲーム数を1減らす
+	int result = ATGameEnd();
+
+	if (result == 1)
+	{
+		if (GetMakon() > 0)
+		{
+			battleMode = true;
+			state = AT_BATTLE;
+		}
+		else
+		{
+			// 魔魂がない場合はAT終了
+			battleMode = false;
+			state = AT_END;
+		}
+	}
+	else
+	{
+		// まだゲーム数が残っている
+		state = Main_State::STAY;
+	}
+	//state = Main_State::STAY;
 }
 
+//バトルの処理
+void MainControl::BattleUpdate()
+{
+	// BETは使用しない
+	input[Input_ID::BET].rock = true;
+
+	// レバーだけ入力可能
+	input[Input_ID::LEVER].rock = false;
+
+	// リール停止ボタンはロック
+	input[Input_ID::LEFT].rock = true;
+	input[Input_ID::MIDDLE].rock = true;
+	input[Input_ID::RIGHT].rock = true;
+
+	// レバーが押されたら通常の回転処理へ
+	if (input[Input_ID::LEVER].active == true)
+	{
+		state = Main_State::START;
+
+		// 同じフレームでレバー処理を行う
+		StartUpdate();
+	}
+}
+
+
+void MainControl::EndUpdate()
+{
+	// AT終了後は入力を受け付けない
+	for (int i = 0; i < Input_ID::NUM; i++)
+	{
+		input[i].active = false;
+		input[i].rock = true;
+	}
+}
+
+void MainControl::SetInput(int index, int key)
+{
+	if (input[index].rock == true)
+	{
+		return;
+	}
+
+	input[index].active = CheckHitKey(key);
+}
 //void MainControl::SetInput(int index, int key)
 //{
 //	if (input[index].rock == true)

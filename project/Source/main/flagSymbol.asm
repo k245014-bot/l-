@@ -26,10 +26,10 @@ LotteryTable DWORD 1998, 1
              DWORD 17661, 14
              DWORD 17991, 15
 
-             DWORD 19165, 16
-             DWORD 20339, 17
-             DWORD 21513, 18
-             DWORD 22687, 19
+             DWORD 29736, 16
+             DWORD 41481, 17
+             DWORD 53226, 18
+             DWORD 64971, 19
 
 
 .code

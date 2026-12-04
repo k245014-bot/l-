@@ -421,5 +421,8 @@
     <MASM Include="Source\main\random.asm">
       <Filter>PlayScene\main</Filter>
     </MASM>
+    <MASM Include="Source\main\bonusGame.asm">
+      <Filter>PlayScene\main</Filter>
+    </MASM>
   </ItemGroup>
 </Project>

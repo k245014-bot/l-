@@ -28,6 +28,9 @@ public:
 		SPEEN,
 		RESULT,
 		RESET,
+
+		AT_BATTLE,
+		AT_END
 	};
 
 	enum Input_ID
@@ -84,6 +87,10 @@ private:
 
 	bool betSkip;
 
+	// true = ƒoƒgƒ‹’†
+	// false = ’ÊíAT’†
+	bool battleMode;
+
 	Input_Data input[Input_ID::NUM];
 	float waitTime;
 
@@ -95,6 +102,9 @@ private:
 	void WaitUpdate();
 	void ResultUpdate();
 	void ResetUpdate();
+
+	void BattleUpdate();
+	void EndUpdate();
 
 	void SetInput(int index,int key);
 };

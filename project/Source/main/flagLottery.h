@@ -3,6 +3,7 @@
 //#include "../Common/randomInput.h"
 #include <map>
 #include <iostream>
+
 extern "C"
 {
 	int FlagSymbol();

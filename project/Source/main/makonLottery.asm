@@ -56,9 +56,25 @@ ReverseMakonRate DWORD 10
 
 
 ;----------------------------------------------------------
-; 魔魂バトル勝利確率（%）
+; 成立役ごとのバトル継続率（%）
+;
+; 小役IDと同じ順番
 ;----------------------------------------------------------
-BattleWinRate DWORD 50
+BattleRoleRate DWORD \
+    5,              ; 0  HAZURE
+    15,15,15,15,     ; 1～4 BELLA～BELLD
+    15,15,15,15,     ; 5～8 REPLAYA～REPLAYD
+    40,              ; 9  WATERMELON
+    30,30,           ; 10～11 弱チェリー
+    60,60,           ; 12～13 強チェリー
+    50,              ; 14 CHANCE
+    50,              ; 15 CHANCE_REPLAY
+    15,15,15,15      ; 16～19 押し順ベル
+
+;----------------------------------------------------------
+; 成立役に関係なく行う共通継続率（%）
+;----------------------------------------------------------
+BattleBaseRate DWORD 10
 
 
 .code
@@ -79,7 +95,8 @@ PUBLIC ResetMakon
 PUBLIC SetMakonRate
 PUBLIC SetReverseMakonRate
 PUBLIC SetBattleWinRate
-
+PUBLIC SetBattleRoleRate
+PUBLIC SetBattleBaseRate
 
 
 ;==========================================================
@@ -306,6 +323,9 @@ MakonControl ENDP
 
 MakonBattle PROC
 
+    ; Shadow Space + Local
+    sub rsp, 28h
+
     ; 魔魂確認
     cmp DWORD PTR [makonCount], 0
     jle BattleNoMakon
@@ -313,26 +333,62 @@ MakonBattle PROC
     ; 魔魂を1個消費
     dec DWORD PTR [makonCount]
 
-    ; スタック確保
-    sub rsp, 28h
+    ;--------------------------------------
+    ; 成立役ID確認
+    ;--------------------------------------
 
-    ; 乱数取得
+    cmp ecx, 0
+    jl BattleInvalidRole
+
+    cmp ecx, 19
+    jg BattleInvalidRole
+
+    ;--------------------------------------
+    ; 成立役ごとの継続率を取得
+    ;--------------------------------------
+
+    lea r10, BattleRoleRate
+
+    mov eax, ecx
+    shl eax, 2
+
+    mov eax, DWORD PTR [r10+rax]
+
+    ; ローカル変数へ保存
+    mov DWORD PTR [rsp+20h], eax
+
+    ;--------------------------------------
+    ; ① 成立役ごとの継続抽選
+    ;--------------------------------------
+
     call GetRandom
 
-    ; 0～99に変換
     xor edx, edx
     mov ecx, 100
     div ecx
 
-    ; 勝利確率判定
-    cmp edx, DWORD PTR [BattleWinRate]
+    cmp edx, DWORD PTR [rsp+20h]
     jb BattleWin
 
-    ; 敗北
+    ;--------------------------------------
+    ; ② 共通継続抽選
+    ;--------------------------------------
+
+BattleBaseLottery:
+
+    call GetRandom
+
+    xor edx, edx
+    mov ecx, 100
+    div ecx
+
+    cmp edx, DWORD PTR [BattleBaseRate]
+    jb BattleWin
+
+    ; どちらも外れ
     xor eax, eax
     add rsp, 28h
     ret
-
 
 BattleWin:
 
@@ -345,6 +401,12 @@ BattleNoMakon:
 
     mov eax, -1
     ret
+
+BattleInvalidRole:
+
+    ; 不正な役IDの場合は共通抽選のみ
+    mov DWORD PTR [rsp+20h], 0
+    jmp BattleBaseLottery
 
 MakonBattle ENDP
 
@@ -377,7 +439,7 @@ ResetMakon PROC
     sub rsp, 28h
 
     ; 魔魂数を初期化
-    mov DWORD PTR [makonCount], 0
+    mov DWORD PTR [makonCount], 5
 
     ; 共通乱数Seedを初期化
     mov ecx, 0A341316Ch
@@ -457,32 +519,76 @@ SetReverseMakonRate ENDP
 
 
 ;==========================================================
-; SetBattleWinRate
+; SetBattleRoleRate
 ;
-; ECX = バトル勝利確率（0～100）
+; ECX = 小役ID
+; EDX = 成立役ごとの継続率（0～100）
 ;
 ; 戻り値
-; EAX = 1 : 設定成功
-; EAX = 0 : 設定失敗
+; EAX = 1 : 成功
+; EAX = 0 : 失敗
 ;==========================================================
 
-SetBattleWinRate PROC
+SetBattleRoleRate PROC
 
-    cmp ecx, 100
-    ja BattleRateError
+    cmp ecx, 19
+    ja SetRoleRateError
 
-    mov DWORD PTR [BattleWinRate], ecx
+    cmp edx, 100
+    ja SetRoleRateError
+
+    lea rax, BattleRoleRate
+    mov DWORD PTR [rax+rcx*4], edx
 
     mov eax, 1
     ret
 
-
-BattleRateError:
+SetRoleRateError:
 
     xor eax, eax
     ret
 
-SetBattleWinRate ENDP
+SetBattleRoleRate ENDP
 
+
+
+;==========================================================
+; SetBattleBaseRate
+;
+; ECX = 共通継続率（0～100）
+;==========================================================
+
+SetBattleBaseRate PROC
+
+    cmp ecx, 100
+    ja SetBaseRateError
+
+    mov DWORD PTR [BattleBaseRate], ecx
+
+    mov eax, 1
+    ret
+
+SetBaseRateError:
+
+    xor eax, eax
+    ret
+
+SetBattleBaseRate ENDP
+
+
+
+
+;==========================================================
+; SetBattleWinRate
+;
+; 旧関数との互換用
+; ECX = 共通継続率（0～100）
+;==========================================================
+
+SetBattleWinRate PROC
+
+    jmp SetBattleBaseRate
+
+SetBattleWinRate ENDP
 
 END

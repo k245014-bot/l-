@@ -252,6 +252,7 @@
     <ClCompile Include="Source\TitleScene.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <MASM Include="Source\main\bonusGame.asm" />
     <MASM Include="Source\main\flagSymbol.asm" />
     <MASM Include="Source\main\makonLottery.asm" />
     <MASM Include="Source\main\payout.asm" />

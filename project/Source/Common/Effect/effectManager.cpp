@@ -40,7 +40,7 @@ void EffectManager::Create3D(VECTOR3 pos, int id, VECTOR3* chasePos, float speed
 	Effect3D* ef = new Effect3D();
 
 	ef->Create(pos, effectData[id].resource, chasePos, speed, VGet(scale, scale, scale));
-	effect.push_back(ef);
+	effect.emplace(id, ef);
 
 
 	/*for (int i = 0; i < effect::EFFECT_MAX; i++)
@@ -59,7 +59,7 @@ void EffectManager::CreateAfterEfect(VECTOR3 pos, int id, bool loop)
 	AfterEffect* fx = new AfterEffect();
 
 	fx->CreateMovie(pos, effectData[id].resource,loop);
-	effect.push_back(fx);
+	effect.emplace(id,fx);
 }
 
 void EffectManager::Update()
@@ -69,9 +69,9 @@ void EffectManager::Update()
 	{
 		for (auto itr = effect.begin(); itr != effect.end();)
 		{
-			if ((*itr)->GetActive() == false)
+			if ((*itr).second->GetActive() == false)
 			{
-				(*itr)->DestroyMe();
+				(*itr).second->DestroyMe();
 				itr = effect.erase(itr);
 			}
 			else
@@ -80,24 +80,27 @@ void EffectManager::Update()
 	}
 
 	//Effekseer更新
+	UpdateEffekseer2D();
 	UpdateEffekseer3D();
 }
 
 void EffectManager::Draw()
 {
-	// DXライブラリのカメラとEffekseerのカメラを同期する。
-	Effekseer_Sync3DSetting();
 	//Effekseer描画
-	DrawEffekseer3D();
+	DrawEffekseer2D();
 
 	for (auto& e: effect)
 	{
-		e->Draw();
+		e.second->Draw();
 	}
 }
 
 void EffectManager::Draw3DEffect()
 {
+	// DXライブラリのカメラとEffekseerのカメラを同期する。
+	Effekseer_Sync3DSetting();
+	//Effekseer描画
+	DrawEffekseer3D();
 }
 
 void EffectManager::LoadEffect(std::string fileName,int index)
@@ -114,8 +117,10 @@ void EffectManager::LoadMovie(std::string fileName, int index)
 {
 	effect::EffectData data;
 
-	std::string a = "data/video/" + fileName + ".mp4";
+	std::string a = "data/video/" + fileName;
+	SetMovieColorA8R8G8B8Flag(TRUE);
 	data.resource = LoadGraph(a.c_str());
+	SetMovieColorA8R8G8B8Flag(FALSE);
 
 	effectData.emplace(index, data);
 }

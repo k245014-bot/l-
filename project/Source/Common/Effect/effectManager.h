@@ -39,9 +39,11 @@ public:
 private:
 	
 	std::map<int,effect::EffectData> effectData;
-
+	std::map<int,EffectBase*> effect;
 	
-	std::vector<EffectBase*> effect;
+	//std::vector<EffectBase*> effect;
+
+
 
 };
 

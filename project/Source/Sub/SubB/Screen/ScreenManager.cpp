@@ -3,6 +3,7 @@
 #include "../../../Character/Mao/Mao.h"
 #include "../../../Stage/Stage.h"
 #include "../../../Character/Enemy/EnemyManager.h"
+#include "../../../Common/Effect/effectManager.h"
 
 ScreenManager::ScreenManager()
 {
@@ -10,6 +11,7 @@ ScreenManager::ScreenManager()
     mao = FindGameObject<Mao>();
     stage = FindGameObject<Stage>();
 	enemy = new EnemyManager();
+    effect = FindGameObject<EffectManager>();
     camera->Set(mao);
     m_3DTarget = MakeScreen(660 , 560, TRUE);
 }
@@ -55,5 +57,5 @@ void ScreenManager::DrawObjects()
     mao->ObjectDraw();
 	enemy->ObjectDraw();
     stage->ObjectDraw();
-
+    effect->Draw3DEffect();
 }

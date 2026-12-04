@@ -32,6 +32,10 @@ private:
 		TEST,
 		SBB,
 		AURA,
+		BELL_A,
+		BELL_B,
+		BELL_C,
+		BELL_D,
 	};
 
 };

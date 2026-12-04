@@ -55,8 +55,6 @@ Reel::Reel(MainControl* data)
 
 	}
 
-	hitSymbolLines;
-
 	is = new ImageSynthesis;
 	rand = new Random;
 
@@ -474,10 +472,11 @@ void Reel::SearchSymbol(int index, int in_symbol)
 
 
 	//‰Ÿ‚µ‡¬–ð‚ðˆø‚¢‚½ê‡
-	if (hitSymbol >= 10)
+	//if (hitSymbol >= 1 && hitSymbol <=8 || hitSymbol >= 16 && hitSymbol <=19)
+	if (hitSymbol >= 16 && hitSymbol <= 19)
 	{
 		//csv‚Å“Ç‚Ýž‚Þˆ×‚É’l‚ð¬‚³‚­
-		int symbol = hitSymbol - 10;
+		int symbol = hitSymbol - 16;
 
 		hit = orderTable[index]->GetOrderStopLine(reelData[index].symbolIndex, symbol, stopIndex, mainData->CorrectPressOrder(symbol,index));
 

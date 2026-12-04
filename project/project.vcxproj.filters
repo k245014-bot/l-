@@ -149,6 +149,12 @@
     <ClCompile Include="Source\Common\csvReader.cpp">
       <Filter>Common</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Sub\SubB\UI\bellOrder.cpp">
+      <Filter>PlayScene\Sub\SubB\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Sub\SubB\directionBase.cpp">
+      <Filter>PlayScene\Sub\SubB</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Screen.h" />
@@ -324,6 +330,12 @@
     <ClInclude Include="Source\Character\Enemy\EnemyManager.h">
       <Filter>PlayScene\Character\Enemy</Filter>
     </ClInclude>
+    <ClInclude Include="Source\Sub\SubB\UI\bellOrder.h">
+      <Filter>PlayScene\Sub\SubB\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sub\SubB\directionBase.h">
+      <Filter>PlayScene\Sub\SubB</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Library">
@@ -403,6 +415,9 @@
     </Filter>
     <Filter Include="PlayScene\Character\Enemy">
       <UniqueIdentifier>{8cd90010-8018-461d-8d83-2f4bff93693e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="PlayScene\Sub\SubB\UI">
+      <UniqueIdentifier>{e12f3d39-271f-4ac3-bf41-869b2a9570ea}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

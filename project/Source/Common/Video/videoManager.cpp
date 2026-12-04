@@ -14,7 +14,9 @@ void VideoManager::Update()
 
 void VideoManager::Draw()
 {
+	//SetDrawBlendMode(DX_BLENDMODE_ADD, 255);
 	DrawGraph(position.x, position.y,data.hImage, true);
+	//SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 }
 
 void VideoManager::Play()
@@ -41,8 +43,9 @@ void VideoManager::Delete()
 
 void VideoManager::Load(const int& _fileID)
 {
+	
 	data.hImage = _fileID;
-
+	
 	data.active = true;
 }
 

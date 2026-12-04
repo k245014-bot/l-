@@ -5,6 +5,7 @@
 class Mao;
 class ScreenManager;
 class Stage;
+class EffectManager;
 
 class SubBManager :ObjectBase
 {
@@ -18,6 +19,7 @@ private:
 	ScreenManager* cameraManager;
 	Mao* mao;
 	Stage* stage;
+	EffectManager* effect;
 
 	//筐体画像
 	int housingImage;

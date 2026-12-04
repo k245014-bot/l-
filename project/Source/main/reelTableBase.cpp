@@ -48,7 +48,7 @@ int ReelTableBase::GetStopLine(int frames, int hitSymbol, int count)
 			continue;
 		}
 
-		return itr.second[hitSymbol * 2][frames];
+		return itr.second[hitSymbol][frames];
 	}
 
 	//switch (count)

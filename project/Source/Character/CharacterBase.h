@@ -3,6 +3,7 @@
 #include "../Common/Animation/AnimationManager.h"
 
 class AnimationManager;
+class EffectManager;
 
 class CharacterBase : public Object3D
 {
@@ -14,8 +15,11 @@ public:
 	virtual void Draw()override;
 
 	const VECTOR3 GetPositon() { return data.position; }
+	void SetPosition(const VECTOR3& _pos);
+
 protected:
 	AnimationManager* animation;
+	EffectManager* effect;
 
 	//data/model/ˆÈ~‚Ìƒtƒ@ƒCƒ‹–¼‚ğ“ü‚ê‚é
 	void LoadModel(const std::string& _hModelName);

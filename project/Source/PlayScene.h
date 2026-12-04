@@ -7,6 +7,7 @@
 
 class  FlagLottery;
 class CameraEditor;
+class EffectManager;
 
 class PlayScene : public SceneBase
 {
@@ -19,10 +20,22 @@ private:
 
 	FlagLottery* flag;
 	CameraEditor* cameraEditor;
-
+	EffectManager* effect;
 	int hImage;
 	////➑̂̉摜
 	//int housingImage;
 	int num;
+
+	enum Video_Data
+	{
+		SUNSUN=0,
+		TEST,
+		SBB,
+		AURA,
+		BELL_A,
+		BELL_B,
+		BELL_C,
+		BELL_D,
+	};
 
 };

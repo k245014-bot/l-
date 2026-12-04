@@ -10,13 +10,6 @@ EffectBase::~EffectBase()
 {
 }
 
-void EffectBase::Stop()
-{
-}
-
-void EffectBase::LOOP()
-{
-}
 
 void EffectBase::SetPosition(VECTOR3 in_pos)
 {
@@ -55,21 +48,22 @@ void Effect3D::Update()
 
 }
 
-void Effect3D::Create(VECTOR3 in_pos, VECTOR3* in_chasePos, VECTOR3 in_scale, int in_handle, float in_speed)
+void Effect3D::Create(VECTOR3 pos, int handle, VECTOR3* chasePos, float speed, VECTOR3 scale)
 {
 	if (effect.active == true)
 	{
 		return;
 	}
 
-	effect.pos = in_pos;
-	effect.chasePos = in_chasePos;
-	effect.scale = in_scale;
-	effect.handle = in_handle;
-	effect.speed = in_speed;
+	effect.pos = pos;
+	effect.chasePos = chasePos;
+	effect.scale = scale;
+	effect.handle = handle;
+	effect.speed = speed;
 	effect.playHandle = PlayEffekseer3DEffect(effect.handle);
 	effect.active = true;
 }
+
 
 Effect2D::Effect2D()
 {
@@ -102,21 +96,21 @@ void Effect2D::Update()
 	SetScalePlayingEffekseer2DEffect(effect.playHandle, effect.scale.x, effect.scale.y, effect.scale.z);
 }
 
-void Effect2D::Create(VECTOR2 in_pos, VECTOR2* in_chasePos, VECTOR2 in_scale, int in_handle, float in_speed)
+void Effect2D::Create(VECTOR3 pos, int handle, VECTOR3* chasePos, float speed, VECTOR3 scale)
 {
 	if (effect.active == true)
 	{
 		return;
 	}
 
-	effect.pos = VECTOR3(in_pos.x, in_pos.y, 0);
-	effect.scale = VECTOR3(in_pos.x, in_pos.y, 0);
-	effect.handle = in_handle;
-	effect.speed = in_speed;
+	effect.pos = VECTOR3(pos.x, pos.y, 0);
+	effect.scale = VECTOR3(pos.x, pos.y, 0);
+	effect.handle = handle;
+	effect.speed = speed;
 	effect.playHandle = PlayEffekseer2DEffect(effect.handle);
 	effect.active = true;
-
 }
+
 
 AfterEffect::AfterEffect()
 {
@@ -137,7 +131,7 @@ void AfterEffect::Draw()
 	video->Draw();
 }
 
-void AfterEffect::Create(VECTOR3 in_pos, int in_handle, bool isLoop)
+void AfterEffect::CreateMovie(VECTOR3 in_pos, int in_handle,bool isLoop)
 {
 	if (effect.active == true)
 	{
@@ -146,55 +140,42 @@ void AfterEffect::Create(VECTOR3 in_pos, int in_handle, bool isLoop)
 
 	effect.pos = VECTOR3(in_pos.x, in_pos.y, 0);
 	effect.handle = in_handle;
+	video->Load(in_handle);
 	video->SetPosition(VECTOR2(in_pos.x, in_pos.y));
 
-	if (isLoop == false)
-	{
-		
-		video->Play(effect.handle);
-	}
-	else
-	{
-		video->LoopPlay(effect.handle);
-	}
-
-	effect.active = true;
-}
-
-void AfterEffect::Create(VECTOR3 in_pos, int in_handle, int startTime, int endTime)
-{
-	if (effect.active == true)
-	{
-		return;
-	}
-
-	effect.pos = VECTOR3(in_pos.x, in_pos.y, 0);
-	effect.handle = in_handle;
-	video->SetPosition(VECTOR2(in_pos.x, in_pos.y));
-
-	video->LoopPlay(in_handle, startTime, endTime);
+	video->Play();
 
 	effect.active = true;
 }
 
 void AfterEffect::Stop()
 {
-	if (video->IsPlay(effect.handle)== false)
+	if (video->IsPlay()== false)
 	{
 		return;
 	}
 
-	video->Stop(effect.handle);
+	video->Stop();
+}
+
+void AfterEffect::Loop()
+{
+	video->Loop();
+}
+
+void AfterEffect::Loop(int startTime, int endTime)
+{
+	video->Loop(startTime, endTime);
 }
 
 void AfterEffect::ReStart()
 {
-	if (video->IsPlay(effect.handle) == true)
+	if (video->IsPlay() == true)
 	{
 		return;
 	}
 
-	video->Play(effect.handle);
+	video->Play();
 }
 
 

@@ -5,6 +5,7 @@ class Camera;
 class Mao;
 class Stage;
 class EnemyManager;
+class EffectManager;
 
 class ScreenManager :Object3D
 {
@@ -21,6 +22,7 @@ private:
 	Mao* mao;
 	Stage* stage;
 	EnemyManager* enemy;
+	EffectManager* effect;
 
 	void DrawObjects();
 	int m_3DTarget;

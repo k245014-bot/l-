@@ -5,6 +5,7 @@
 #include "main/flagLottery.h"
 #include "Common/CameraEditor/CameraEditor.h"
 #include "Common/Input/inputManager.h"
+#include "Common/Effect/effectManager.h"
 
 PlayScene::PlayScene()
 {
@@ -13,11 +14,29 @@ PlayScene::PlayScene()
 
 	new MainControl;
 
+	effect = new EffectManager;
+
+	effect->SetDrawOrder(10);
+
 	flag = new FlagLottery;
 
 	cameraEditor = nullptr;
 	num = -1;
 	hImage = 0;
+
+	effect->LoadMovie("星の翼スンスン実況(規制対策版).mp4", SUNSUN);
+	effect->LoadMovie("test.mp4", TEST);
+	effect->LoadMovie("SBB.mp4", SBB);
+	effect->LoadEffect("data/effect/aura02.efk", AURA);
+
+	effect->LoadMovie("bell.avi", BELL_A);
+	effect->LoadMovie("bell_1.avi", BELL_B);
+	effect->LoadMovie("ベルフラッシュ 2.avi", BELL_C);
+	effect->LoadMovie("ベルフラッシュ.avi", BELL_D);
+
+	effect->CreateAfterEfect(VECTOR3(300, 200, 0),BELL_D, false);
+
+	//effect->Create3D(VECTOR3(0, 90, -6000), AURA, nullptr, 1.0f, 10.0f);
 }
 
 PlayScene::~PlayScene()
@@ -60,6 +79,8 @@ void PlayScene::Update()
 	{
 		SceneManager::Exit();
 	}
+
+	effect->Loop(BELL_D);
 }
 
 void PlayScene::Draw()

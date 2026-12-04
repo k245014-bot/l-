@@ -136,6 +136,15 @@ void InputManager::KeyBoardMove()//updata
 		isKey.isRightClick = true;
 	else
 		isKey.isRightClick = false;
+
+	int wheel = GetMouseWheelRotVol();
+	//マウスホイールの判定
+	if (wheel > 0)
+		isKey.wheel = 1;
+	else if (wheel < 0)
+		isKey.wheel = -1;
+	else
+		isKey.wheel = 0;
 }
 
 bool InputManager::CheckKey()

@@ -3,6 +3,7 @@
 #include "Screen/ScreenManager.h"
 #include "../../Character/Mao/Mao.h"
 #include "../../Stage/Stage.h"
+#include "../../Common/Effect/effectManager.h"
 
 SubBManager::SubBManager()
 {
@@ -10,6 +11,7 @@ SubBManager::SubBManager()
     new Stage;
     cameraManager = new ScreenManager;
 
+    effect = new EffectManager;
 
    housingImage = LoadGraph("data/texture/Sammy_Heiwa_ver1.0.png");
 

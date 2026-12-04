@@ -2,12 +2,12 @@
 
 Enemy::Enemy()
 {
-	LoadModel("enemy/yoroikun.mv1");
+	LoadModel("enemy/yoroikun");
 	data.position = VZero;
 
 	animation = new AnimationManager(hModel);
 	
-	LoadAnim(animData.idle, "enemy/Motion/enemyIdle.mv1");
+	LoadAnim(animData.idle, "enemy/Motion/enemyIdle");
 	SetAnimation(0, animData.idle, 20.0f, true);
 }
 

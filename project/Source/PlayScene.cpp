@@ -34,7 +34,7 @@ PlayScene::PlayScene()
 	effect->LoadMovie("ベルフラッシュ 2.avi", BELL_C);
 	effect->LoadMovie("ベルフラッシュ.avi", BELL_D);
 
-	effect->CreateAfterEfect(VECTOR3(300, 200, 0),BELL_D, false);
+	//effect->CreateAfterEfect(VECTOR3(300, 200, 0),BELL_D, false);
 
 	//effect->Create3D(VECTOR3(0, 90, -6000), AURA, nullptr, 1.0f, 10.0f);
 }
@@ -80,7 +80,7 @@ void PlayScene::Update()
 		SceneManager::Exit();
 	}
 
-	effect->Loop(BELL_D);
+	//effect->Loop(BELL_D);
 }
 
 void PlayScene::Draw()

@@ -171,29 +171,29 @@ void MainControl::Update()
 
 void MainControl::Draw()
 {
-	DrawFormatString(600, 130, GetColor(255, 255, 255), "AT 残りG数 : %d", ATGetGame());
-	DrawFormatString(600, 160,GetColor(255, 255, 255),"魔魂 : %d",GetMakon());
+	DrawFormatString(600, 80, GetColor(255, 255, 255), "BONUS 残りG数 : %d", ATGetGame());
+	DrawFormatString(600, 110,GetColor(255, 255, 255),"残機 : %d",GetMakon());
 	if (state == Main_State::AT_BATTLE)
 	{
-		DrawFormatString(600, 180,GetColor(255, 255, 0),"BATTLE");
+		DrawFormatString(600, 130,GetColor(255, 255, 0),"BATTLE");
 	}
 
 	int battleResult = ATGetBattleResult();
 
 	if (battleResult == 1)
 	{
-		DrawString(600, 190, "BATTLE WIN!!",
+		DrawString(600, 150, "BATTLE WIN!!",
 			GetColor(0, 255, 0));
 	}
 	else if (battleResult == 0)
 	{
-		DrawString(600, 190, "BATTLE LOSE...",
+		DrawString(600, 150, "BATTLE LOSE...",
 			GetColor(255, 0, 0));
 	}
 	// AT終了
 	if (state == Main_State::AT_END)
 	{
-		DrawFormatString(750, 300,GetColor(255, 0, 0),"AT END");
+		DrawFormatString(600, 180, GetColor(255, 0, 0), "END");
 	}
 }
 

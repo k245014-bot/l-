@@ -109,7 +109,7 @@ Reel::Reel(MainControl* data)
 	previousStopIndex = -1;
 	orderMissCount = -1;
 
-	reelDelete = true;
+	reelDelete = false;
 	prevDelete = false;
 
 	hImage = LoadGraph("data/texture/reel2.png");
@@ -288,7 +288,7 @@ void Reel::Draw()
 		}
 	}
 
-	DrawFormatString(700,  100, GetColor(255, 255, 255), "%2d", hitSymbol);
+	//DrawFormatString(700,  0, GetColor(255, 255, 255), "%2d", hitSymbol);
 
 }
 

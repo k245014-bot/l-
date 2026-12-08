@@ -157,3 +157,15 @@ const int FlagLottery::GetSymbol()
 {
 	return hit;
 }
+
+//--------------ã≠êßñä÷åW-------------------
+void FlagLottery::SetForcedSymbol(int symbol)
+{
+	if (symbol < 0 || symbol >= SYMBOL_MAX)
+	{
+		return;
+	}
+
+	hit = symbol;
+}
+//-------------------------------------------

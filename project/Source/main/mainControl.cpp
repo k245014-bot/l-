@@ -115,6 +115,47 @@ void MainControl::Update()
 		input[Input_ID::RIGHT].active = true;
 	}
 
+	//---------------強制役のキーボード入力----------------
+	static const int forceKeys[20] =
+	{
+		KEY_INPUT_1,
+		KEY_INPUT_2,
+		KEY_INPUT_3,
+		KEY_INPUT_4,
+		KEY_INPUT_5,
+		KEY_INPUT_6,
+		KEY_INPUT_7,
+		KEY_INPUT_8,
+		KEY_INPUT_9,
+		KEY_INPUT_0,
+		KEY_INPUT_Q,
+		KEY_INPUT_W,
+		KEY_INPUT_E,
+		KEY_INPUT_F,
+		KEY_INPUT_G,
+		KEY_INPUT_Y,
+		KEY_INPUT_U,
+		KEY_INPUT_I,
+		KEY_INPUT_O,
+		KEY_INPUT_P
+	};
+
+	static bool keyOld[20] = {};
+
+	for (int i = 0; i < 20; i++)
+	{
+		bool keyNow = CheckHitKey(forceKeys[i]);
+
+		// キーを押した瞬間だけ反応
+		if (keyNow && !keyOld[i])
+		{
+			forcedSymbol = i;
+		}
+
+		keyOld[i] = keyNow;
+	}
+	//---------------強制役のキーボード入力----------------
+
 	switch (state)
 	{
 	case Main_State::STAY:
@@ -177,6 +218,17 @@ void MainControl::Draw()
 	{
 		DrawFormatString(600, 130,GetColor(255, 255, 0),"BATTLE");
 	}
+
+	//----------------------------強制役---------------------------------
+	if (forcedSymbol >= 0)
+	{
+		DrawFormatString(600, 50,GetColor(255, 255, 0),"強制役予約 : ID %d",forcedSymbol);
+	}
+	else
+	{
+		DrawString(600, 50,"強制役予約 : なし",GetColor(255, 255, 255));
+	}
+	//-------------------------------------------------------------------
 
 	int battleResult = ATGetBattleResult();
 
@@ -261,20 +313,30 @@ void MainControl::StartUpdate()
 
 		//前の乱数をリセット
 
-		// 小役抽選
+		//小役抽選
 		if (!flag->GetHit())
 		{
-			flag->SetRand();
+			//強制役が指定されている場合
+			if (forcedSymbol >= 0)
+			{
+				flag->SetForcedSymbol(forcedSymbol);
+				forcedSymbol = -1;
+			}
+			else
+			{
+				//通常抽選
+				flag->SetRand();
+			}
 
-			// 成立した小役IDを取得
+			//成立した小役IDを取得
 			int symbol = flag->GetSymbol();
 
-			// 魔魂抽選
+			//魔魂抽選
 			int result = MakonLottery(symbol);
 
 			if (result == 1)
 			{
-				// 魔魂獲得
+				//魔魂獲得
 			}
 		}
 

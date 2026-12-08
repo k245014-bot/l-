@@ -78,6 +78,9 @@ public:
 	const bool GetPrevHit(const int& index) const { return prevHit == index; }
 	const bool GetHit() const { return (hit != HAZURE); }
 
+	//--------------‹­§–ğŠÖŒW----------------
+	void SetForcedSymbol(int symbol);
+	//----------------------------------------
 private:
 
 	//enum  Rand_ID

@@ -109,4 +109,8 @@ private:
 	void EndUpdate();
 
 	void SetInput(int index,int key);
+
+	//---------‹­§–ğ----------
+	int forcedSymbol = -1;
+	//-------------------------
 };

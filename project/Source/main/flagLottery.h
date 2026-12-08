@@ -115,7 +115,7 @@ private:
 	//int ratio;
 
 	//Še¬–ğ‚Ì•¥‚¢o‚µ–‡”
-	int payMedal[ID::SYMBOL_MAX];
+	//int payMedal[ID::SYMBOL_MAX];
 
 	//Random* rand;
 

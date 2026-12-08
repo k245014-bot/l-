@@ -1,5 +1,11 @@
 #include "flagLottery.h"
 
+extern "C"
+{
+	int GetPayMedal(int symbol);
+}
+
+
 FlagLottery::FlagLottery()
 {
 	//
@@ -50,25 +56,25 @@ FlagLottery::FlagLottery()
 	//rand = new Random();
 
 
-	payMedal[BELLA] = 2;
-	payMedal[BELLB] = 2;
-	payMedal[BELLC] = 2;
-	payMedal[BELLD] = 2;
-	payMedal[REPLAYA] = 0;
-	payMedal[REPLAYB] = 0;
-	payMedal[REPLAYC] = 0;
-	payMedal[REPLAYD] = 0;
-	payMedal[WATERMELON] = 3;
-	payMedal[CHERRY_A_WEAK] = 0;
-	payMedal[CHERRY_B_WEAK] = 0;
-	payMedal[CHERRY_A_STRONG] = 0;
-	payMedal[CHERRY_B_STRONG] = 0;
-	payMedal[CHANCE] = 0;
-	payMedal[CHANCE_REPLAY] = 0;
-	payMedal[BELL_ORDER_A] = 0;
-	payMedal[BELL_ORDER_B] = 0;
-	payMedal[BELL_ORDER_C] = 0;
-	payMedal[BELL_ORDER_D] = 0;
+	//payMedal[BELLA] = 2;
+	//payMedal[BELLB] = 2;
+	//payMedal[BELLC] = 2;
+	//payMedal[BELLD] = 2;
+	//payMedal[REPLAYA] = 0;
+	//payMedal[REPLAYB] = 0;
+	//payMedal[REPLAYC] = 0;
+	//payMedal[REPLAYD] = 0;
+	//payMedal[WATERMELON] = 3;
+	//payMedal[CHERRY_A_WEAK] = 0;
+	//payMedal[CHERRY_B_WEAK] = 0;
+	//payMedal[CHERRY_A_STRONG] = 0;
+	//payMedal[CHERRY_B_STRONG] = 0;
+	//payMedal[CHANCE] = 0;
+	//payMedal[CHANCE_REPLAY] = 0;
+	//payMedal[BELL_ORDER_A] = 0;
+	//payMedal[BELL_ORDER_B] = 0;
+	//payMedal[BELL_ORDER_C] = 0;
+	//payMedal[BELL_ORDER_D] = 0;
 
 	/*hitSymbol.emplace(Rand_ID::R_BELL, ID::BELL);
 	hitSymbol.emplace(Rand_ID::R_REPLAY, ID::REPLAY);
@@ -144,7 +150,7 @@ const int FlagLottery::GetPayMedal(const int& index)
 	{
 		return 0;
 	}
-	return payMedal[index];
+	return ::GetPayMedal(index);
 }
 
 const int FlagLottery::GetSymbol()

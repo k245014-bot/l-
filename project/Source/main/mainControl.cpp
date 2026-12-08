@@ -448,3 +448,23 @@ void MainControl::SetInput(int index, int key)
 //	input[index].active = CheckHitKey(key);
 //
 //}
+
+bool MainControl::GetInputActive(int index)
+{
+	if (index < 0 || index >= Input_ID::NUM)
+	{
+		return false;
+	}
+
+	return input[index].active;
+}
+
+bool MainControl::GetInputRock(int index)
+{
+	if (index < 0 || index >= Input_ID::NUM)
+	{
+		return false;
+	}
+
+	return input[index].rock;
+}

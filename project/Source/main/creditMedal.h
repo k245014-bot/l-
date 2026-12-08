@@ -11,7 +11,12 @@ public:
 
 	void BetMedal(int medal);
 	void PayMedal(int medal);
-
+	//------------------------
+	int GetMedal() const
+	{
+		return myMedal;
+	}
+	//------------------------
 private:
 
 	int myMedal;

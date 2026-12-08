@@ -69,6 +69,8 @@ public:
 	//¬–ğ‚ª‘µ‚¤
 	void SymbolAligned();
 
+	bool GetInputActive(int index);
+	bool GetInputRock(int index);
 private:
 
 	struct Input_Data

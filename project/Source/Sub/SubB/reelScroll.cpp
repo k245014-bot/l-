@@ -7,7 +7,7 @@
 ReelScroll::ReelScroll()
 {
 
-	position.x = Screen::WIDTH / 4 - 15.0f;
+	position.x = Screen::WIDTH / 3;
 	position.y = Screen::HEIGHT / 2 - 86.0f;
 
 	is = new ImageSynthesis;
@@ -34,7 +34,10 @@ ReelScroll::ReelScroll()
 
 	
 	reelHandle = LoadGraph("data/texture/reel2.png");
-	GetGraphSize(reelHandle, nullptr, &reelH);
+
+	GetGraphSize(reelHandle, &reelW, &reelH);
+
+	position.x += (reelW / 3);
 }
 
 ReelScroll::~ReelScroll()
@@ -54,9 +57,11 @@ void ReelScroll::Draw()
 	//ÉäÅ[ÉãÇÃï`âÊ
 	for (int i = 0; i < 3; i++)
 	{
-		DrawRectGraph((int)position.x + (165 * i), (int)position.y, 0, mainData->GetReelData()->GetCell(i) + imageH, 140, SYMBOL_SIZE * 3, symbolListImage[i], true);
-		DrawRectGraph((int)position.x + (165 * i), (int)position.y, 0, mainData->GetReelData()->GetCell(i), 140, SYMBOL_SIZE * 3, symbolListImage[i], true);
+		DrawRectGraph((int)position.x + (170 * i), (int)position.y, 0, mainData->GetReelData()->GetCell(i) + imageH, 140, SYMBOL_SIZE * 3, symbolListImage[i], true);
+		DrawRectGraph((int)position.x + (170 * i), (int)position.y, 0, mainData->GetReelData()->GetCell(i), 140, SYMBOL_SIZE * 3, symbolListImage[i], true);
 
 	}
+
+
 
 }

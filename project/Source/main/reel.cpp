@@ -233,13 +233,6 @@ void Reel::Update()
 
 	prevDelete = pdelete;
 
-
-
-	for (int i = 0; i < Reel_ID::ID_NUM; i++)
-	{
-		reelData[i].cell = ((int)reelData[i].scroll % imageH);
-	}
-
 }
 
 void Reel::Draw()
@@ -450,6 +443,7 @@ void Reel::Scroll()
 
 		ScrollCheck(i);
 
+		reelData[i].cell = ((int)reelData[i].scroll % imageH);
 	}
 }
 

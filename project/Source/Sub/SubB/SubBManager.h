@@ -23,6 +23,8 @@ private:
 	EffectManager* effect;
 	BellOrder* bell;
 
+	VECTOR2 position;
+
 	//筐体画像
 	int housingImage;
 };

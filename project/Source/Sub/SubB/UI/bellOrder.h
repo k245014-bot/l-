@@ -31,6 +31,12 @@ private:
 		THIRD_PUSHED,
 	};
 
+	enum Navi_State
+	{
+		STADBY=0,
+		FIRST_
+	};
+
 	bool hit[3];
 
 };

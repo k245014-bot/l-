@@ -15,7 +15,7 @@ extern "C"
     int ATGetGame();
     int ATBattleStep(int role);
     int ATGetBattleResult();
-    //int ATGetState();
+    int ATGetState();
 
     // –‚°ŠÇ—
     int MakonLottery(int role);

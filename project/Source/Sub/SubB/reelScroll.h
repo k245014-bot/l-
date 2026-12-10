@@ -23,8 +23,11 @@ private:
 
 	int symbolListImage[3];
 
-	int reelH;
+
 	int reelHandle;
+
+	int reelW;
+	int reelH;
 
 };
 

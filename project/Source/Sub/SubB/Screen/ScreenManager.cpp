@@ -50,7 +50,7 @@ void ScreenManager::CameraDrawScreen()
     SetDrawScreen(DX_SCREEN_BACK);
 
     //â‘Ì‚Ì‰t»•”•ª‚É3D‰‰o‚ğd‚Ë‚é
-    DrawGraph(110, 255, m_3DTarget, TRUE);
+    DrawGraph(110+720, 255, m_3DTarget, TRUE);
 }
 
 void ScreenManager::DrawObjects()

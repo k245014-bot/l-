@@ -142,26 +142,54 @@ void EffectManager::LoadMovie(std::string fileName, std::string index)
 
 void EffectManager::Stop(std::string index)
 {
+	if (effect.empty() == true)
+	{
+		return;
+	}
+
 	effect.at(index)->Stop();
 }
 
 void EffectManager::Loop(std::string index)
 {
-
+	if (effect.empty() == true)
+	{
+		return;
+	}
 	effect.at(index)->Loop();
 }
 
 void EffectManager::Loop(std::string index, int startTime, int endTime)
 {
+	if (effect.empty() == true)
+	{
+		return;
+	}
+
 	effect.at(index)->Loop(startTime, endTime);
 }
 
 void EffectManager::SetTime(std::string index, int setTime)
 {
+	if (effect.empty() == true)
+	{
+		return;
+	}
+
 	effect.at(index)->SetTime(setTime);
 }
 
 void EffectManager::Delete(std::string index)
 {
+	if (effect.empty() == true)
+	{
+		return;
+	}
+
+	if (effect.at(index) == nullptr)
+	{
+		return;
+	}
+
 	effect.at(index)->Delete();
 }

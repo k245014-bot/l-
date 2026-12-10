@@ -7,6 +7,7 @@
 #include "UI/bellOrder.h"
 #include "../../main/mainControl.h"
 #include "reelScroll.h"
+#include "../../Screen.h"
 
 SubBManager::SubBManager()
 {
@@ -17,12 +18,13 @@ SubBManager::SubBManager()
     //effect = new EffectManager;
 
    housingImage = LoadGraph("data/texture/Sammy_Heiwa_ver1.0.png");
+  
+   position.x = Screen::WIDTH / 3;
 
+   //bell = new BellOrder();
+   //bell->NaviSet_213();
 
-   bell = new BellOrder();
-   bell->NaviSet_213();
-
-   //new ReelScroll();
+   new ReelScroll();
    
 }
 
@@ -38,5 +40,5 @@ void SubBManager::Update()
 void SubBManager::Draw()
 {
     cameraManager->CameraDrawScreen();
-    DrawGraph(0, 0, housingImage, true);
+    DrawGraph(position.x - 30.0f, 0, housingImage, true);
 }

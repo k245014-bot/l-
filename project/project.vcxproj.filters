@@ -300,9 +300,6 @@
     <ClInclude Include="Source\Common\Animation\AnimationManager.h">
       <Filter>Common\Animation</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Character\State\StateManager.h">
-      <Filter>PlayScene\Character\State</Filter>
-    </ClInclude>
     <ClInclude Include="Source\Character\State\StateBase.h">
       <Filter>PlayScene\Character\State</Filter>
     </ClInclude>
@@ -341,6 +338,9 @@
     </ClInclude>
     <ClInclude Include="Source\Sub\SubB\reelScroll.h">
       <Filter>PlayScene\Sub\SubB</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Character\State\StateManager.h">
+      <Filter>PlayScene\Character\State</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

@@ -11,6 +11,8 @@ Stage::Stage()
 	wallModel = MV1LoadModel("data/model/stage/Wall/Wall1.mv1");
 
 	wallPosition = VZero;
+
+	tree = LoadGraph("data/texture/ki8_1.png");
 }
 
 Stage::~Stage()
@@ -23,7 +25,7 @@ void Stage::Update()
 
 void Stage::Draw()
 {
-	
+
 }
 
 void Stage::ObjectDraw()
@@ -36,4 +38,6 @@ void Stage::ObjectDraw()
 	}*/
 
 	wall->ObjectDraw();
+
+	DrawBillboard3D(VECTOR3(0, 300.0f, -6000.0f), 0.5f, 0.5f, 600.0f, 0.0f, tree, true);
 }

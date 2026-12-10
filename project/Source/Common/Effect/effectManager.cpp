@@ -21,8 +21,17 @@ EffectManager::~EffectManager()
 	}
 }
 
-void EffectManager::Create2D(VECTOR3 pos, int id, VECTOR3* chasePos, float speed, float scale)
+void EffectManager::Create2D(VECTOR3 pos, std::string id, VECTOR3* chasePos, float speed, float scale)
 {
+
+	Effect2D* ef = new Effect2D();
+
+	ef->Create(pos, effectData[id].resource, chasePos, speed, VGet(scale, scale, scale));
+	effect.emplace(id, ef);
+
+
+
+	/*
 	for (int i = 0; i < effect::EFFECT_MAX; i++)
 	{
 		if (effect[i] != nullptr)
@@ -32,9 +41,10 @@ void EffectManager::Create2D(VECTOR3 pos, int id, VECTOR3* chasePos, float speed
 		effect[i]->Create(pos, effectData[id].resource, chasePos, speed, VGet(scale, scale, scale));
 		break;
 	}
+	*/
 }
 
-void EffectManager::Create3D(VECTOR3 pos, int id, VECTOR3* chasePos, float speed, float scale)
+void EffectManager::Create3D(VECTOR3 pos, std::string id, VECTOR3* chasePos, float speed, float scale)
 {
 
 	Effect3D* ef = new Effect3D();
@@ -54,11 +64,11 @@ void EffectManager::Create3D(VECTOR3 pos, int id, VECTOR3* chasePos, float speed
 	}*/
 }
 
-void EffectManager::CreateAfterEfect(VECTOR3 pos, int id, bool loop)
+void EffectManager::CreateAfterEfect(VECTOR3 pos, std::string id,int startTime)
 {
 	AfterEffect* fx = new AfterEffect();
 
-	fx->CreateMovie(pos, effectData[id].resource,loop);
+	fx->CreateMovie(pos, effectData[id].resource, startTime);
 	effect.emplace(id,fx);
 }
 
@@ -86,13 +96,18 @@ void EffectManager::Update()
 
 void EffectManager::Draw()
 {
-	//Effekseer•`‰æ
-	DrawEffekseer2D();
-
+	
 	for (auto& e: effect)
 	{
 		e.second->Draw();
 	}
+
+	//Effekseer•`‰æ
+	DrawEffekseer2D();
+	// DXƒ‰ƒCƒuƒ‰ƒŠ‚ÌƒJƒƒ‰‚ÆEffekseer‚ÌƒJƒƒ‰‚ð“¯Šú‚·‚éB
+	Effekseer_Sync3DSetting();
+	//Effekseer•`‰æ
+	DrawEffekseer3D();
 }
 
 void EffectManager::Draw3DEffect()
@@ -103,7 +118,7 @@ void EffectManager::Draw3DEffect()
 	DrawEffekseer3D();
 }
 
-void EffectManager::LoadEffect(std::string fileName,int index)
+void EffectManager::LoadEffect(std::string fileName, std::string index)
 {
 	effect::EffectData _data;
 
@@ -113,7 +128,7 @@ void EffectManager::LoadEffect(std::string fileName,int index)
 	effectData.emplace(index, _data);
 }
 
-void EffectManager::LoadMovie(std::string fileName, int index)
+void EffectManager::LoadMovie(std::string fileName, std::string index)
 {
 	effect::EffectData data;
 
@@ -125,13 +140,28 @@ void EffectManager::LoadMovie(std::string fileName, int index)
 	effectData.emplace(index, data);
 }
 
-void EffectManager::Loop(int index)
+void EffectManager::Stop(std::string index)
+{
+	effect.at(index)->Stop();
+}
+
+void EffectManager::Loop(std::string index)
 {
 
 	effect.at(index)->Loop();
 }
 
-void EffectManager::Loop(int index, int startTime, int endTime)
+void EffectManager::Loop(std::string index, int startTime, int endTime)
 {
 	effect.at(index)->Loop(startTime, endTime);
+}
+
+void EffectManager::SetTime(std::string index, int setTime)
+{
+	effect.at(index)->SetTime(setTime);
+}
+
+void EffectManager::Delete(std::string index)
+{
+	effect.at(index)->Delete();
 }

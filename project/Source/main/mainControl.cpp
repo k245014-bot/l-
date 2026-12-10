@@ -27,7 +27,7 @@ extern "C"
 
 MainControl::MainControl()
 {
-	SetDrawOrder(110);
+	
 	reel = new Reel(this);
 	flag = new FlagLottery;
 	medal = new CreditMedal;
@@ -65,6 +65,8 @@ MainControl::MainControl()
 	orderIndex[PressOrder::RML][0] = 3;
 	orderIndex[PressOrder::RML][1] = 2;
 	orderIndex[PressOrder::RML][2] = 1;
+
+	SetDrawOrder(5);
 }
 
 MainControl::~MainControl()

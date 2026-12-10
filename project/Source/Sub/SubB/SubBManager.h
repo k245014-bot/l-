@@ -6,6 +6,7 @@ class Mao;
 class ScreenManager;
 class Stage;
 class EffectManager;
+class BellOrder;
 
 class SubBManager :ObjectBase
 {
@@ -20,6 +21,7 @@ private:
 	Mao* mao;
 	Stage* stage;
 	EffectManager* effect;
+	BellOrder* bell;
 
 	//筐体画像
 	int housingImage;

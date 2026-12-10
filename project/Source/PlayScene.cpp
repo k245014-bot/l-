@@ -9,56 +9,45 @@
 
 PlayScene::PlayScene()
 {
+
+	 new MainControl;
+
+
 	new InputManager;
-	new SubAManager;
+	 new SubAManager;
 
-	new MainControl;
-
-	effect = new EffectManager;
-
-	effect->SetDrawOrder(10);
-
-	flag = new FlagLottery;
+	//effect = new EffectManager;
 
 	cameraEditor = nullptr;
 	num = -1;
 	hImage = 0;
 
+	/*
 	effect->LoadMovie("星の翼スンスン実況(規制対策版).mp4", SUNSUN);
 	effect->LoadMovie("test.mp4", TEST);
 	effect->LoadMovie("SBB.mp4", SBB);
 	effect->LoadEffect("data/effect/aura02.efk", AURA);
+	*/
 
-	effect->LoadMovie("bell.avi", BELL_A);
-	effect->LoadMovie("bell_1.avi", BELL_B);
-	effect->LoadMovie("ベルフラッシュ 2.avi", BELL_C);
-	effect->LoadMovie("ベルフラッシュ.avi", BELL_D);
+	/*effect->LoadMovie("ベルフラッシュ.avi", "BELL_A");
+	effect->LoadMovie("ベルフラッシュ_3.avi", "BELL_B");
+	effect->LoadMovie("ベルフラッシュ_5.avi", "BELL_C");
 
-	//effect->CreateAfterEfect(VECTOR3(300, 200, 0),BELL_D, false);
+	effect->CreateAfterEfect(VECTOR3(300, 200, 0),"BELL_A", false);
+	effect->CreateAfterEfect(VECTOR3(300, 200, 0), "BELL_B", false);
+	effect->CreateAfterEfect(VECTOR3(300, 200, 0), "BELL_C", false);*/
 
 	//effect->Create3D(VECTOR3(0, 90, -6000), AURA, nullptr, 1.0f, 10.0f);
 }
 
 PlayScene::~PlayScene()
 {
-	delete flag;
 }
 
 void PlayScene::Update()
 {
 	if (CheckHitKey(KEY_INPUT_T)) {
 		SceneManager::ChangeScene("TITLE");
-	}
-
-	if (CheckHitKey(KEY_INPUT_SPACE))
-	{
-		flag->SetRand();
-		num = flag->GetSymbol();
-	}
-
-	if (CheckHitKey(KEY_INPUT_1))
-	{
-		flag->Reset();
 	}
 
 	if (CheckHitKey(KEY_INPUT_LSHIFT) && CheckHitKey(KEY_INPUT_1))

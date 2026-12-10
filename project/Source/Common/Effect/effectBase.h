@@ -15,6 +15,7 @@ public:
 	virtual void Stop() {};
 	virtual void Loop() {};
 	virtual void Loop(int startTime, int endTime) {};
+	virtual void SetTime(int setTime) {};
 	virtual void SetPosition(VECTOR3 in_pos);
 	virtual bool GetActive() { return effect.active; }
 
@@ -80,12 +81,13 @@ public:
 
 	void Create(VECTOR3 pos, int handle, VECTOR3* chasePos, float speed, VECTOR3 scale)override {};
 
-	void CreateMovie(VECTOR3 in_pos,int in_handle,bool isLoop);
+	void CreateMovie(VECTOR3 in_pos,int in_handle,int startTime);
 
 	void ReStart();
 	void Stop()override;
 	void Loop()override;
 	void Loop(int startTime, int endTime)override;
+	void SetTime(int setTime)override;
 
 private:
 

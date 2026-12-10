@@ -4,6 +4,9 @@
 #include "../../Character/Mao/Mao.h"
 #include "../../Stage/Stage.h"
 #include "../../Common/Effect/effectManager.h"
+#include "UI/bellOrder.h"
+#include "../../main/mainControl.h"
+#include "reelScroll.h"
 
 SubBManager::SubBManager()
 {
@@ -11,10 +14,16 @@ SubBManager::SubBManager()
     new Stage;
     cameraManager = new ScreenManager;
 
-    effect = new EffectManager;
+    //effect = new EffectManager;
 
    housingImage = LoadGraph("data/texture/Sammy_Heiwa_ver1.0.png");
 
+
+   bell = new BellOrder();
+   bell->NaviSet_213();
+
+   //new ReelScroll();
+   
 }
 
 SubBManager::~SubBManager()

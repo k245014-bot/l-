@@ -23,23 +23,27 @@ class EffectManager :public ObjectBase
 public:
 	EffectManager();
 	~EffectManager();
-	void Create2D(VECTOR3 pos, int id, VECTOR3* chasePos, float speed, float scale);
-	void Create3D(VECTOR3 pos, int id, VECTOR3* chasePos, float speed, float scale);
-	void CreateAfterEfect(VECTOR3 pos, int id, bool loop = false);
+	void Create2D(VECTOR3 pos, std::string id, VECTOR3* chasePos, float speed, float scale);
+	void Create3D(VECTOR3 pos, std::string id, VECTOR3* chasePos, float speed, float scale);
+	void CreateAfterEfect(VECTOR3 pos, std::string id, int startTime = 0);
 	void Update()override;
 	void Draw()override;
 
 	void Draw3DEffect();
 
-	void LoadEffect(std::string fileName,int index);
-	void LoadMovie(std::string fileName, int index);
-	void Loop(int index);
-	void Loop(int index, int startTime, int endTime);
+	void LoadEffect(std::string fileName, std::string index);
+	void LoadMovie(std::string fileName,  std::string index);
+
+	void Stop(std::string index);
+	void Loop(std::string index);
+	void Loop(std::string index, int startTime, int endTime);
+	void SetTime(std::string index,int setTime);
+	void Delete(std::string index);
 
 private:
 	
-	std::map<int,effect::EffectData> effectData;
-	std::map<int,EffectBase*> effect;
+	std::map<std::string,effect::EffectData> effectData;
+	std::map<std::string,EffectBase*> effect;
 	
 	//std::vector<EffectBase*> effect;
 

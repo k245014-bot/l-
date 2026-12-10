@@ -10,7 +10,6 @@
 
 Reel::Reel(MainControl* data)
 {
-
 	mainData = data;
 
 	position.x = Screen::WIDTH  / 4 - 15.0f;
@@ -235,6 +234,12 @@ void Reel::Update()
 	prevDelete = pdelete;
 
 
+
+	for (int i = 0; i < Reel_ID::ID_NUM; i++)
+	{
+		reelData[i].cell = ((int)reelData[i].scroll % imageH);
+	}
+
 }
 
 void Reel::Draw()
@@ -249,35 +254,36 @@ void Reel::Draw()
 	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 255);
 	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 255);
 	*/
-	if (!reelDelete)
-	{
 
-		//SetDrawBlendMode(DX_BLENDMODE_ALPHA, 155);
+	//if (!reelDelete)
+	//{
 
-		DrawGraph((int)position.x, (int)position.y, hImage, true);
+	//	//SetDrawBlendMode(DX_BLENDMODE_ALPHA, 155);
 
-
-
-		//ƒŠ[ƒ‹‚Ì•`‰æ
-		for (int i = 0; i < Reel_ID::ID_NUM; i++)
-		{
-			//‰æ‘œ‚ð­‚µ‘å‚«‚­‚µ‚½‚Ì‚Å
-			//•â³‚É18.0f‚ð’Ç‰Á
-			reelData[i].cell = ((int)reelData[i].scroll % imageH);
+	//	DrawGraph((int)position.x, (int)position.y, hImage, true);
 
 
 
+	//	//ƒŠ[ƒ‹‚Ì•`‰æ
+	//	for (int i = 0; i < Reel_ID::ID_NUM; i++)
+	//	{
+	//		//‰æ‘œ‚ð­‚µ‘å‚«‚­‚µ‚½‚Ì‚Å
+	//		//•â³‚É18.0f‚ð’Ç‰Á
+	//		reelData[i].cell = ((int)reelData[i].scroll % imageH);
 
-			DrawRectGraph((int)position.x + (165 * i), (int)position.y, 0, reelData[i].cell + imageH, 140, SYMBOL_SIZE * 3, reelData[i].symbolListImage, true);
-			DrawRectGraph((int)position.x + (165 * i), (int)position.y, 0, reelData[i].cell, 140, SYMBOL_SIZE * 3, reelData[i].symbolListImage, true);
-
-		}
 
 
 
-		//SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 255);
+	//		DrawRectGraph((int)position.x + (165 * i), (int)position.y, 0, reelData[i].cell + imageH, 140, SYMBOL_SIZE * 3, reelData[i].symbolListImage, true);
+	//		DrawRectGraph((int)position.x + (165 * i), (int)position.y, 0, reelData[i].cell, 140, SYMBOL_SIZE * 3, reelData[i].symbolListImage, true);
 
-	}
+	//	}
+
+
+
+	//	//SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 255);
+
+	//}
 
 	
 	for (int y = 0; y < Reel_ID::ID_NUM; y++)
@@ -288,7 +294,7 @@ void Reel::Draw()
 		}
 	}
 
-	//DrawFormatString(700,  0, GetColor(255, 255, 255), "%2d", hitSymbol);
+	DrawFormatString(700,  0, GetColor(255, 255, 255), "%2d", hitSymbol);
 
 }
 
@@ -424,10 +430,10 @@ void Reel::Gap(int index)
 
 void Reel::Scroll()
 {
-	if (first == false)
+	/*if (first == false)
 	{
 		return;
-	}
+	}*/
 
 	for (int i = 0; i < Reel_ID::ID_NUM; i++)
 	{

@@ -7,6 +7,7 @@
 
 ScreenManager::ScreenManager()
 {
+    //SetDrawOrder(500);
 	camera = new Camera;
     mao = FindGameObject<Mao>();
     stage = FindGameObject<Stage>();

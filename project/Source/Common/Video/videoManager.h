@@ -18,6 +18,7 @@ public:
 	void Delete();
 	void Loop();
 	void Loop(const int& startTime, const int& endTime);
+	void Set(const int& setTime);
 
 private:
 

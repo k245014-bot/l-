@@ -32,7 +32,6 @@ void VideoManager::Stop()
 
 	PauseMovieToGraph(data.hImage);
 
-	data.active = true;
 }
 
 void VideoManager::Delete()
@@ -73,4 +72,15 @@ void VideoManager::Loop(const int& startTime, const int& endTime)
 	}
 
 	data.active = true;
+}
+
+void VideoManager::Set(const int& setTime)
+{
+
+	if (data.active == false)
+	{
+		return;
+	}
+
+	SeekMovieToGraph(data.hImage, setTime);
 }

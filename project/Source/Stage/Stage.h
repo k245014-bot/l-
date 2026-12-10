@@ -19,4 +19,7 @@ private:
 	//int skyModel;
 	int wallModel;
 	VECTOR3 wallPosition;
+
+	int tree;
+
 };

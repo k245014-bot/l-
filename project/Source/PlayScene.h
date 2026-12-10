@@ -5,7 +5,6 @@
 /// ゲームプレイのシーンを制御する
 /// </summary>
 
-class  FlagLottery;
 class CameraEditor;
 class EffectManager;
 
@@ -18,7 +17,6 @@ public:
 	void Draw() override;
 private:
 
-	FlagLottery* flag;
 	CameraEditor* cameraEditor;
 	EffectManager* effect;
 	int hImage;

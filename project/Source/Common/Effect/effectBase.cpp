@@ -61,6 +61,7 @@ void Effect3D::Create(VECTOR3 pos, int handle, VECTOR3* chasePos, float speed, V
 	effect.handle = handle;
 	effect.speed = speed;
 	effect.playHandle = PlayEffekseer3DEffect(effect.handle);
+	SetPosPlayingEffekseer3DEffect(effect.playHandle, effect.pos.x, effect.pos.y, effect.pos.z);
 	effect.active = true;
 }
 
@@ -131,7 +132,7 @@ void AfterEffect::Draw()
 	video->Draw();
 }
 
-void AfterEffect::CreateMovie(VECTOR3 in_pos, int in_handle,bool isLoop)
+void AfterEffect::CreateMovie(VECTOR3 in_pos, int in_handle, int startTime)
 {
 	if (effect.active == true)
 	{
@@ -142,7 +143,7 @@ void AfterEffect::CreateMovie(VECTOR3 in_pos, int in_handle,bool isLoop)
 	effect.handle = in_handle;
 	video->Load(in_handle);
 	video->SetPosition(VECTOR2(in_pos.x, in_pos.y));
-
+	video->Set(startTime);
 	video->Play();
 
 	effect.active = true;
@@ -150,11 +151,7 @@ void AfterEffect::CreateMovie(VECTOR3 in_pos, int in_handle,bool isLoop)
 
 void AfterEffect::Stop()
 {
-	if (video->IsPlay()== false)
-	{
-		return;
-	}
-
+	
 	video->Stop();
 }
 
@@ -168,13 +165,13 @@ void AfterEffect::Loop(int startTime, int endTime)
 	video->Loop(startTime, endTime);
 }
 
+void AfterEffect::SetTime(int setTime)
+{
+	video->Set(setTime);
+}
+
 void AfterEffect::ReStart()
 {
-	if (video->IsPlay() == true)
-	{
-		return;
-	}
-
 	video->Play();
 }
 

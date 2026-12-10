@@ -17,7 +17,7 @@ Mao::Mao()
 	
 	LoadAnim(animData.dance, "mao/Motion/Dance");
 	LoadAnim(animData.attack, "mao/Motion/Attack");
-	effect->LoadEffect("data/effect/aura.efk",1);
+	effect->LoadEffect("data/effect/EffekseerProject/aura/efk/aurra02.efkefc", "aura");
 
 	state->ChangeState(stateData.dance);
 }
@@ -47,7 +47,7 @@ void Mao::ImGuiDraw()
 	if (ImGui::Button("AtkAnim"))
 		state->ChangeState(stateData.danceAtk);
 	if (ImGui::Button("Effect"))
-		effect->Create3D(data.position, 1, &data.position, 0.5, 20);
+		effect->Create3D(data.position, "aura", &data.position, 0.1f, 50.0f);
 	/*
 	if (ImGui::Button("enemySpwn"))
 		CreateEnemy(VZero, 1, 0);

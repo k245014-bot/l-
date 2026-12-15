@@ -6,6 +6,9 @@ DirectionBase::DirectionBase()
 {
 	effect = FindGameObject<EffectManager>();
 	mainData = FindGameObject<MainControl>();
+
+	frame = 0;
+	active = false;
 }
 
 DirectionBase::~DirectionBase()

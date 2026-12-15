@@ -25,7 +25,8 @@ protected:
     void PlayEffect2D(int id, VECTOR3 pos);
     void PlayEffect3D(int id, VECTOR3 pos);
 
-    int  frame_ = 0;     // 経過フレーム(タイムライン用)
+    int  frame;     // 経過フレーム(タイムライン用)
+    bool active;    //そのエフェクトが有効か
 
     EffectManager* effect;
     MainControl* mainData;

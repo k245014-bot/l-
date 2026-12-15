@@ -106,6 +106,8 @@ void Effect2D::Create(VECTOR3 pos, int handle, VECTOR3* chasePos, float speed, V
 
 	effect.pos = VECTOR3(pos.x, pos.y, 0);
 	effect.scale = VECTOR3(pos.x, pos.y, 0);
+	effect.chasePos = chasePos;
+	effect.scale = VECTOR3(scale.x, scale.y, 0);
 	effect.handle = handle;
 	effect.speed = speed;
 	effect.playHandle = PlayEffekseer2DEffect(effect.handle);
@@ -134,6 +136,8 @@ void AfterEffect::Draw()
 
 void AfterEffect::CreateMovie(VECTOR3 in_pos, int in_handle, int startTime)
 {
+	OutputDebugStringA(("CreateMovie active=" + std::to_string(effect.active) + " handle=" + std::to_string(in_handle) + "\n").c_str());
+
 	if (effect.active == true)
 	{
 		return;

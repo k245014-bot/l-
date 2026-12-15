@@ -21,8 +21,8 @@ SubBManager::SubBManager()
   
    position.x = Screen::WIDTH / 3;
 
-   //bell = new BellOrder();
-   //bell->NaviSet_213();
+   bell = new BellOrder();
+   bell->NaviSet_213();
 
    new ReelScroll();
    

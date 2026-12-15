@@ -58,25 +58,25 @@ Reel::Reel(MainControl* data)
 	rand = new Random;
 
 
-	//ベースの画像
+	////ベースの画像
 	int line = LoadGraph("data/texture/20.png");
 
 	GetGraphSize(line, &imageW, &imageH);
 
-	//合わせる画像
-	symbolHandle.emplace(1, LoadGraph("data/texture/maobell_08.png"));
-	symbolHandle.emplace(2, LoadGraph("data/texture/replay.png"));
-	symbolHandle.emplace(3, LoadGraph("data/texture/suika04.png"));
-	symbolHandle.emplace(4, LoadGraph("data/texture/cherry.png"));
-	symbolHandle.emplace(5, LoadGraph("data/texture/macon.png"));
-	symbolHandle.emplace(6, LoadGraph("data/texture/bar_3.png"));
-	symbolHandle.emplace(7, LoadGraph("data/texture/red_7.png"));
-	symbolHandle.emplace(8, LoadGraph("data/texture/bar_2.png"));
+	////合わせる画像
+	//symbolHandle.emplace(1, LoadGraph("data/texture/maobell_08.png"));
+	//symbolHandle.emplace(2, LoadGraph("data/texture/replay.png"));
+	//symbolHandle.emplace(3, LoadGraph("data/texture/suika04.png"));
+	//symbolHandle.emplace(4, LoadGraph("data/texture/cherry.png"));
+	//symbolHandle.emplace(5, LoadGraph("data/texture/macon.png"));
+	//symbolHandle.emplace(6, LoadGraph("data/texture/bar_3.png"));
+	//symbolHandle.emplace(7, LoadGraph("data/texture/red_7.png"));
+	//symbolHandle.emplace(8, LoadGraph("data/texture/bar_2.png"));
 
-	//合わせた画像のハンドラ
-	reelData[Reel_ID::LEFT].symbolListImage = is->Create(line, symbol, symbolHandle, 1, SYMBOL_SIZE);
-	reelData[Reel_ID::MIDDLE].symbolListImage = is->Create(line, symbol, symbolHandle, 2, SYMBOL_SIZE);
-	reelData[Reel_ID::RIGHT].symbolListImage = is->Create(line, symbol, symbolHandle, 3, SYMBOL_SIZE);
+	////合わせた画像のハンドラ
+	//reelData[Reel_ID::LEFT].symbolListImage = is->Create(line, symbol, symbolHandle, 1, SYMBOL_SIZE);
+	//reelData[Reel_ID::MIDDLE].symbolListImage = is->Create(line, symbol, symbolHandle, 2, SYMBOL_SIZE);
+	//reelData[Reel_ID::RIGHT].symbolListImage = is->Create(line, symbol, symbolHandle, 3, SYMBOL_SIZE);
 
 	for (int i = 0; i < Reel_ID::ID_NUM; i++)
 	{

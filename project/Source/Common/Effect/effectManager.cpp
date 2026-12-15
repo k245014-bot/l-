@@ -66,10 +66,28 @@ void EffectManager::Create3D(VECTOR3 pos, std::string id, VECTOR3* chasePos, flo
 
 void EffectManager::CreateAfterEfect(VECTOR3 pos, std::string id,int startTime)
 {
+
+	/*OutputDebugStringA(("Create this=" + std::to_string((uintptr_t)this) + "\n").c_str());
+	OutputDebugStringA(("Draw   this=" + std::to_string((uintptr_t)this) + " count=" + std::to_string(effect.size()) + "\n").c_str());
+
+	OutputDebugStringA(("Create: " + id + " size=" + std::to_string(effect.size()) + "\n").c_str());*/
+
+
+	if (effect.find(id) != effect.end())
+	{
+		OutputDebugStringA(("already exists: " + id + "\n").c_str());
+		return;                            // ì‚ç‚¸‚É–ß‚é
+	}
+
 	AfterEffect* fx = new AfterEffect();
 
 	fx->CreateMovie(pos, effectData[id].resource, startTime);
+	
+	
 	effect.emplace(id,fx);
+
+	
+
 }
 
 void EffectManager::Update()
@@ -88,6 +106,8 @@ void EffectManager::Update()
 				itr++;
 		}
 	}
+
+
 
 	//EffekseerXV
 	UpdateEffekseer2D();
@@ -108,6 +128,8 @@ void EffectManager::Draw()
 	Effekseer_Sync3DSetting();
 	//Effekseer•`‰æ
 	DrawEffekseer3D();
+
+	
 }
 
 void EffectManager::Draw3DEffect()
@@ -137,59 +159,67 @@ void EffectManager::LoadMovie(std::string fileName, std::string index)
 	data.resource = LoadGraph(a.c_str());
 	SetMovieColorA8R8G8B8Flag(FALSE);
 
+
 	effectData.emplace(index, data);
+
 }
 
 void EffectManager::Stop(std::string index)
 {
-	if (effect.empty() == true)
+	auto itr = effect.find(index);
+
+	if (itr == effect.end())
 	{
 		return;
 	}
 
-	effect.at(index)->Stop();
+	itr->second->Stop();
 }
 
 void EffectManager::Loop(std::string index)
 {
-	if (effect.empty() == true)
+	auto itr = effect.find(index);
+
+	if (itr == effect.end())
 	{
 		return;
 	}
-	effect.at(index)->Loop();
+
+	itr->second->Loop();
 }
 
 void EffectManager::Loop(std::string index, int startTime, int endTime)
 {
-	if (effect.empty() == true)
+	auto itr = effect.find(index);
+
+	if (itr == effect.end())
 	{
 		return;
 	}
 
-	effect.at(index)->Loop(startTime, endTime);
+	itr->second->Loop(startTime, endTime);
 }
 
 void EffectManager::SetTime(std::string index, int setTime)
 {
-	if (effect.empty() == true)
+	auto itr = effect.find(index);
+
+	if (itr == effect.end())
 	{
 		return;
 	}
 
-	effect.at(index)->SetTime(setTime);
+	itr->second->SetTime(setTime);
 }
 
 void EffectManager::Delete(std::string index)
 {
-	if (effect.empty() == true)
+	auto itr = effect.find(index);
+
+	if (itr == effect.end())
 	{
 		return;
 	}
 
-	if (effect.at(index) == nullptr)
-	{
-		return;
-	}
-
-	effect.at(index)->Delete();
+	itr->second->Delete();
 }

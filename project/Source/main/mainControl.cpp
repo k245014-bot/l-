@@ -249,6 +249,9 @@ void MainControl::Draw()
 	{
 		DrawFormatString(600, 180, GetColor(255, 0, 0), "END");
 	}
+
+
+	DrawFormatString(600, 200, GetColor(255, 0, 0), "Ž‚¿ƒƒ_ƒ‹%d",medal->GetMedal());
 }
 
 int MainControl::CorrectPressOrder(int order, int index)

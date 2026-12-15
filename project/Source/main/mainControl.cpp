@@ -3,6 +3,8 @@
 #include "flagLottery.h"
 #include "creditMedal.h"
 #include "time.h"
+#include "../../ImGui/imgui.h"
+
 
 extern "C"
 {
@@ -117,47 +119,6 @@ void MainControl::Update()
 		input[Input_ID::RIGHT].active = true;
 	}
 
-	//---------------強制役のキーボード入力----------------
-	static const int forceKeys[20] =
-	{
-		KEY_INPUT_1,
-		KEY_INPUT_2,
-		KEY_INPUT_3,
-		KEY_INPUT_4,
-		KEY_INPUT_5,
-		KEY_INPUT_6,
-		KEY_INPUT_7,
-		KEY_INPUT_8,
-		KEY_INPUT_9,
-		KEY_INPUT_0,
-		KEY_INPUT_Q,
-		KEY_INPUT_W,
-		KEY_INPUT_E,
-		KEY_INPUT_F,
-		KEY_INPUT_G,
-		KEY_INPUT_Y,
-		KEY_INPUT_U,
-		KEY_INPUT_I,
-		KEY_INPUT_O,
-		KEY_INPUT_P
-	};
-
-	static bool keyOld[20] = {};
-
-	for (int i = 0; i < 20; i++)
-	{
-		bool keyNow = CheckHitKey(forceKeys[i]);
-
-		// キーを押した瞬間だけ反応
-		if (keyNow && !keyOld[i])
-		{
-			forcedSymbol = i;
-		}
-
-		keyOld[i] = keyNow;
-	}
-	//---------------強制役のキーボード入力----------------
-
 	switch (state)
 	{
 	case Main_State::STAY:
@@ -249,6 +210,75 @@ void MainControl::Draw()
 	{
 		DrawFormatString(600, 180, GetColor(255, 0, 0), "END");
 	}
+
+	//-----------------------------------------------------------------
+	// ImGuiのスタイル設定
+	ImGuiStyle& style = ImGui::GetStyle();
+
+	style.WindowPadding = ImVec2(15, 15);
+	style.FramePadding = ImVec2(10, 8);
+	style.ItemSpacing = ImVec2(10, 10);
+
+	style.WindowBorderSize = 2.0f;
+	style.FrameBorderSize = 2.0f;
+
+	style.WindowRounding = 8.0f;
+	style.FrameRounding = 5.0f;
+
+	ImGui::SetNextWindowSize(ImVec2(400, 300), ImGuiCond_FirstUseEver);
+
+	// 強制役設定ウィンドウ
+	if (ImGui::Begin(u8"強制役設定"))
+	{
+		const char* symbolNames[] =
+		{
+			u8"通常抽選",
+			u8"ハズレ",
+			u8"ベルA",
+			u8"ベルB",
+			u8"ベルC",
+			u8"ベルD",
+			u8"リプレイA",
+			u8"リプレイB",
+			u8"リプレイC",
+			u8"リプレイD",
+			u8"スイカ",
+			u8"弱チェリーA",
+			u8"弱チェリーB",
+			u8"強チェリーA",
+			u8"強チェリーB",
+			u8"チャンス目",
+			u8"チャンスリプレイ",
+			u8"押し順ベルA",
+			u8"押し順ベルB",
+			u8"押し順ベルC",
+			u8"押し順ベルD"
+		};
+
+		// -1～19を、コンボボックス用の0～20に変換
+		int selectedSymbol = forcedSymbol + 1;
+
+		if (ImGui::Combo(
+			u8"強制役設定",
+			&selectedSymbol,
+			symbolNames,
+			IM_ARRAYSIZE(symbolNames)))
+		{
+			forcedSymbol = selectedSymbol - 1;
+		}
+
+		if (forcedSymbol == -1)
+		{
+			ImGui::Text(u8"現在：通常抽選");
+		}
+		else
+		{
+			ImGui::Text(u8"次回強制役：%s",
+				symbolNames[forcedSymbol + 1]);
+		}
+	}
+	ImGui::End();
+	//-----------------------------------------------------------------
 }
 
 int MainControl::CorrectPressOrder(int order, int index)

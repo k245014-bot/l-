@@ -35,7 +35,7 @@ Reel::Reel(MainControl* data)
 
 
 
-	for (int i = 0; i < 10; i++)
+	for (int i = 0; i < 19; i++)
 	{
 		sprintf_s<40>(filename, "data/csv/line/%02d.csv", i + 1);
 		csv->AddFaile(filename);
@@ -283,7 +283,7 @@ void Reel::Draw()
 	{
 		for (int x = 0; x < reel[y].size(); x++)
 		{
-			DrawFormatString(x * 40, y * 20 + 100, GetColor(255, 255, 255), "%2d", reel[y][x]);
+			DrawFormatString(x * 40, y * 20 + 160, GetColor(255, 255, 255), "%2d", reel[y][x]);
 		}
 	}
 
@@ -587,10 +587,10 @@ bool Reel::HitSymbolCheck()
 
 	int symbol = hitSymbol;
 
-	if (hitSymbol > 10)
+	/*if (hitSymbol > 10)
 	{
 		symbol = 10;
-	}
+	}*/
 
 	bool hit[Reel_ID::ID_NUM];
 

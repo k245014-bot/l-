@@ -132,7 +132,7 @@ void FlagLottery::SetRand()
 
 void FlagLottery::SymbolReset()
 {
-	prevHit = hit;
+	//prevHit = hit;
 	hit = HAZURE;
 	//ratio = 0;
 }

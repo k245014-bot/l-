@@ -77,6 +77,7 @@ public:
 	const bool GetHit(const int& index) const { return hit == index; }
 	const bool GetPrevHit(const int& index) const { return prevHit == index; }
 	const bool GetHit() const { return (hit != HAZURE); }
+	void SetPrevHit(const int& index) { prevHit = index; }
 
 	//--------------‹­§–ğŠÖŒW----------------
 	void SetForcedSymbol(int symbol);
